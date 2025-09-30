@@ -28,7 +28,8 @@
     .tab-btn,
     #eulaContent button,
     #find-heart .box,
-    #fnaf .box {
+    #fnaf .box,
+    #fnaf #fnafMessage {
       font-family: 'Comic Sans MS', 'Comic Sans', 'Baloo 2', 'Fredoka', Arial, sans-serif !important;
       letter-spacing: 0.03em;
     }
@@ -84,9 +85,9 @@
       width: 100%;
       max-width: 420px;
       margin: 0 auto;
-      background: transparent; /* Remove white bubble */
+      background: transparent;
       border-radius: 0 0 16px 16px;
-      box-shadow: none; /* Remove box-shadow */
+      box-shadow: none;
       padding: 20px 10px 30px 10px;
       display: none;
       min-height: calc(100vh - 70px);
@@ -99,7 +100,7 @@
     }
     #find-heart,
     #fnaf {
-      background: transparent; /* Remove bubble background */
+      background: transparent;
     }
     #find-heart h1 {
       color: #5a2e8a;
@@ -154,10 +155,10 @@
       font-size: 1.1em;
       color: #5a2e8a;
       min-height: 30px;
-      background: transparent; /* Remove bubble */
+      background: transparent;
       border-radius: 8px;
       padding: 8px 0;
-      box-shadow: none; /* Remove box-shadow */
+      box-shadow: none;
     }
     #find-heart #attempts {
       margin-top: 8px;
@@ -190,6 +191,7 @@
       margin-bottom: 10px;
       letter-spacing: 0.02em;
       text-shadow: 0 1px 0 #fff, 0 2px 8px rgba(179, 0, 0, 0.7);
+      font-family: 'Comic Sans MS', 'Comic Sans', 'Baloo 2', 'Fredoka', Arial, sans-serif !important;
     }
     #fnaf .grid {
       display: grid;
@@ -231,10 +233,11 @@
       font-size: 1.1em;
       color: #5a2e8a;
       min-height: 30px;
-      background: transparent; /* Remove bubble */
+      background: transparent;
       border-radius: 8px;
       padding: 10px 0;
-      box-shadow: none; /* Remove box-shadow */
+      box-shadow: none;
+      font-family: 'Comic Sans MS', 'Comic Sans', 'Baloo 2', 'Fredoka', Arial, sans-serif !important;
     }
     #fnaf #fnafGameOverVideoContainer {
       position: fixed;
@@ -253,6 +256,32 @@
       box-shadow: 0 0 30px rgba(179, 0, 0, 0.7);
       background: #000;
     }
+    
+    /* Easter egg overlay */
+    #silly-overlay {
+      display: none;
+      position: fixed;
+      z-index: 200000;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: auto;
+      background: rgba(44,34,76,0.92);
+    }
+    #silly-img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%) scale(0.1) rotate(-720deg);
+      opacity: 0;
+      transition: all 0.7s cubic-bezier(.68,-0.55,.27,1.55), filter 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 30px;
+      box-shadow: 0 8px 60px #000a;
+      filter: blur(16px) brightness(2);
+    }
 
     @media (max-width: 600px) {
       html, body {
@@ -262,6 +291,7 @@
       body {
         padding-top: 60px;
         padding-bottom: 30px;
+        font-family: 'Comic Sans MS', 'Comic Sans', 'Baloo 2', 'Fredoka', Arial, sans-serif !important;
       }
       .tab-buttons {
         flex-direction: row !important;
@@ -298,16 +328,19 @@
         min-height: 44px;
         font-size: 1.2em;
         line-height: 1.2em;
+        font-family: 'Comic Sans MS', 'Comic Sans', 'Baloo 2', 'Fredoka', Arial, sans-serif !important;
       }
       #find-heart h1, #fnaf h1 {
         font-size: 1.1em;
         margin-bottom: 6px;
+        font-family: 'Comic Sans MS', 'Comic Sans', 'Baloo 2', 'Fredoka', Arial, sans-serif !important;
       }
       #find-heart #gameMessage, #fnaf #fnafMessage {
         font-size: 1em;
         padding: 6px 0;
         min-height: 24px;
         background: transparent;
+        font-family: 'Comic Sans MS', 'Comic Sans', 'Baloo 2', 'Fredoka', Arial, sans-serif !important;
       }
       #find-heart #attempts {
         font-size: 0.95em;
@@ -334,6 +367,13 @@
   </style>
 </head>
 <body>
+  <!-- Easter egg overlay -->
+  <div id="silly-overlay">
+    <img id="silly-img" src="silly.png" alt="Silly">
+  </div>
+  <audio id="boing-audio" src="boing.mp3" preload="auto"></audio>
+  <audio id="boing1-audio" src="boing1.mp3" preload="auto"></audio>
+
   <!-- EULA POPUP (ENGLISH) -->
   <div id="eulaPopup" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(179,222,255,0.92);display:flex;align-items:center;justify-content:center;z-index:10000;">
     <div id="eulaContent" style="background:#e3f0fc;padding:24px 20px 20px 20px;border-radius:16px;max-width:600px;max-height:80vh;overflow-y:auto;text-align:left;box-shadow:0 4px 32px #7c6ee6;">
@@ -397,8 +437,9 @@
       🧸🦊🐰🐔
     </div>
     <div class="grid" id="fnafGameGrid"></div>
-    <div id="fnafMessage" style="margin-top:18px; font-size:1.1em; color:#5a2e8a; min-height:30px; background:#e8f0fe; border-radius:8px; padding:10px 0; box-shadow:0 1px 6px #b8d8f855;">
-      Five Nights at Freddy's - Can you survive?
+    <div id="fnafMessage"
+         style="margin-top:18px; font-size:1.1em; color:#5a2e8a; min-height:30px; background:transparent; border-radius:0; padding:10px 0; box-shadow:none; font-family:'Comic Sans MS','Comic Sans','Baloo 2','Fredoka',Arial,sans-serif;">
+      Can you survive?
     </div>
     <audio id="fnafWrongSound" preload="auto" src="wrong.mp3"></audio>
     <audio id="fnafWinSound" preload="auto" src="win.mp3"></audio>
@@ -444,6 +485,7 @@
     const gameOverVideoContainer = document.getElementById("gameOverVideoContainer");
     const gameOverVideo = document.getElementById("gameOverVideo");
     const wrongImgURL = "https://pbs.twimg.com/media/EQRs5SkXkAAJ1py.jpg";
+    
     function initGame() {
       attemptsLeft = maxAttempts;
       attemptsDisplay.textContent = `Attempts left: ${attemptsLeft}`;
@@ -473,6 +515,7 @@
         grid.appendChild(box);
       }
     }
+    
     function handleBoxClick(i, box) {
       if (attemptsLeft <= 0) return;
       if (i === heartIndex) {
@@ -481,6 +524,9 @@
         attemptsDisplay.textContent = "";
         disableAllBoxes();
         playWinSound();
+        // Easter egg only on second click
+        box.addEventListener("click", showSilly, { once: true });
+        box.style.pointerEvents = "auto"; // Allow click for easter egg
       } else {
         if (!box.classList.contains("clicked")) {
           attemptsLeft--;
@@ -502,27 +548,83 @@
         }
       }
     }
+    
     function disableAllBoxes() {
       const boxes = document.querySelectorAll("#find-heart .box");
       boxes.forEach(box => (box.style.pointerEvents = "none"));
     }
+    
     function playWinSound() {
       if (winSound.src) {
         winSound.currentTime = 0;
         winSound.play();
       }
     }
+    
     function showGameOverVideo() {
       gameOverVideoContainer.style.display = "flex";
       gameOverVideo.play();
     }
+    
     gameOverVideo.addEventListener("play", () => {
       // Hide elements during video playback if needed
     });
+    
     gameOverVideo.addEventListener("ended", () => {
       gameOverVideoContainer.style.display = "none";
       initGame();
     });
+
+    // Easter egg function
+    function showSilly() {
+      const overlay = document.getElementById('silly-overlay');
+      const img = document.getElementById('silly-img');
+      const boing = document.getElementById('boing-audio');
+      const boing1 = document.getElementById('boing1-audio');
+      overlay.style.display = 'block';
+
+      // Reset silly image to initial state for repeated use
+      img.style.transition = "none";
+      img.style.opacity = "0";
+      img.style.transform = "translate(-50%,-50%) scale(0.1) rotate(-720deg)";
+      img.style.filter = "blur(16px) brightness(2)";
+      // Force reflow for transition reset
+      void img.offsetWidth;
+      img.style.transition = "all 0.7s cubic-bezier(.68,-0.55,.27,1.55), filter 0.7s cubic-bezier(.68,-0.55,.27,1.55)";
+
+      setTimeout(() => {
+        img.style.opacity = '1';
+        img.style.transform = 'translate(-50%,-50%) scale(1.13) rotate(12deg)';
+        img.style.filter = "blur(0px) brightness(1)";
+        boing.currentTime = 0;
+        boing.play();
+        // Silly bounce
+        setTimeout(() => {
+          img.style.transform = 'translate(-50%,-50%) scale(1.05) rotate(-8deg)';
+          setTimeout(() => {
+            img.style.transform = 'translate(-50%,-50%) scale(1.12) rotate(7deg)';
+            setTimeout(() => {
+              img.style.transform = 'translate(-50%,-50%) scale(1.08) rotate(3deg)';
+            }, 120);
+          }, 120);
+        }, 220);
+      }, 50);
+
+      document.body.style.overflow = 'hidden';
+
+      setTimeout(() => {
+        boing1.currentTime = 0;
+        boing1.play();
+        img.style.transform = 'translate(-50%,-50%) scale(0.1) rotate(720deg)';
+        img.style.opacity = '0';
+        img.style.filter = "blur(16px) brightness(2)";
+        setTimeout(() => {
+          overlay.style.display = 'none';
+          document.body.style.overflow = '';
+          img.style.transform = 'translate(-50%,-50%) scale(0.1) rotate(-720deg)';
+        }, 700);
+      }, 2500);
+    }
 
     // --- FNAF Game ---
     const fnafTotalBoxes = 16;
